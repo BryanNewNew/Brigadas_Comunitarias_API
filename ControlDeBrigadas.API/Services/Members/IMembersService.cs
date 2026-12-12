@@ -5,7 +5,7 @@ namespace ControlDeBrigadas.API.Services.Members
 {
     public interface IMembersService
     {
-        Task<PageDto<ResponseDto<MembersListDto>>> GetAllMembersAsync(int CurrentPage, int PageSize);
+        Task<ResponseDto<PageDto<List<MembersListDto>>>> GetAllMembersAsync(string SearchTerm = "", int CurrentPage = 1, int PageSize =10);
        
         Task<ResponseDto<MembersByIdDto>> GetMemberByIdAsync(int Id);
         //TODO : Implementar los métodos de creación, edición y eliminación de brigadas con action responses debido a que se requiere un response con información adicional sobre la acción realizada.

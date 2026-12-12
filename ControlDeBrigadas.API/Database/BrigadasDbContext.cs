@@ -11,6 +11,7 @@ namespace ControlDeBrigadas.API.Database
         }
 
         //TODO: Agregar DbSet de las entidades osea tablas
-        DbSet<BrigadaEntity> Brigadas { get; set; }
+        public DbSet<BrigadaEntity> Brigadas { get; set; }
+        public DbSet<MembersEntity> Members { get; set; }
     }
 }

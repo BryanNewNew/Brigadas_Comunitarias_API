@@ -1,5 +1,6 @@
 using ControlDeBrigadas.API.Dtos.Brigadas;
 using ControlDeBrigadas.API.Dtos.Common;
+using ControlDeBrigadas.API.Services.Brigadas;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ControlDeBrigadas.API.Controllers
@@ -8,10 +9,24 @@ namespace ControlDeBrigadas.API.Controllers
     [Route("api/brigadas")]
     public class BrigadasController : ControllerBase
     {
-        [HttpGet]
-          public async Task<ActionResult<PageDto<ResponseDto<BrigadaListDto>>>> GetAllBrigadasAsync(int CurrentPage, int PageSize)
+        private readonly IBrigadaService _brigadaService;
+        public BrigadasController(IBrigadaService brigadasService)
         {
-            throw new NotImplementedException();
+            _brigadaService = brigadasService;
+        }
+
+        [HttpGet]
+          public async Task<ActionResult<PageDto<ResponseDto<List<BrigadaListDto>>>>> GetAllBrigadasAsync(string SearchTerm = "", int CurrentPage = 1, int PageSize =10)
+        {
+            var respose = await _brigadaService.GetAllBrigadasAsync(SearchTerm, CurrentPage, PageSize);
+
+            return StatusCode(respose.StatusCode, new ResponseDto<PageDto<List<BrigadaListDto>>>
+            {
+                StatusCode = respose.StatusCode,
+                Status = respose.Status,
+                Message = respose.Message,
+                Data = respose.Data
+            });
         }
 
         [HttpGet("{Id}")]

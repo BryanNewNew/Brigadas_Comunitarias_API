@@ -1,0 +1,5 @@
+name: Developer
+variables:
+  - name: PATH_URL
+    value: http://localhost:5041/api
+    description: url

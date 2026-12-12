@@ -15,7 +15,7 @@ builder.Services.AddControllers();
 //TODO : conexión a la base de datos, se debe agregar el paquete Microsoft.EntityFrameworkCore.Sqlite
 builder.Services.AddDbContext<BrigadasDbContext>(options =>
 
-    options.UseSqlite(builder.Configuration.GetConnectionString("BrigadasDbConnection"))
+    options.UseSqlite(builder.Configuration.GetConnectionString("BrigadasConnection"))
 );
 
 

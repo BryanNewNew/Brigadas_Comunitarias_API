@@ -5,7 +5,7 @@ namespace ControlDeBrigadas.API.Services.Members
 {
     public class MembersService : IMembersService
     {
-         public async Task<PageDto<ResponseDto<MembersListDto>>> GetAllMembersAsync(int CurrentPage, int PageSize)
+         public async Task<ResponseDto<PageDto<List<MembersListDto>>>> GetAllMembersAsync(string SearchTerm = "", int CurrentPage = 1, int PageSize =10)
         {
             throw new NotImplementedException();
         }
