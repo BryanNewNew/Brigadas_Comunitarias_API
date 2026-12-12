@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ControlDeBrigadas.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fc97254459cd5a35571b53cba974fe0df670f706")]
 [assembly: System.Reflection.AssemblyProductAttribute("ControlDeBrigadas.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ControlDeBrigadas.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -3,6 +3,7 @@ using ControlDeBrigadas.API.Services.Brigadas;
 using ControlDeBrigadas.API.Services.Members;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -11,7 +12,7 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddControllers();
 
-//TODO : conexión
+//TODO : conexión a la base de datos, se debe agregar el paquete Microsoft.EntityFrameworkCore.Sqlite
 builder.Services.AddDbContext<BrigadasDbContext>(options =>
 
     options.UseSqlite(builder.Configuration.GetConnectionString("BrigadasDbConnection"))
